@@ -21,11 +21,11 @@ PROFILE_FEATURES = [
 ]
 
 CLUSTER_NAMES = {
-    0: "Acoustic & Regional Pop",
-    1: "Groove",
-    2: "Spoken word",
-    3: "High-Energy",
-    4: "Instrumental",
+    0: "The Hopeless Romantic", # High acousticness, moderate energy, and emotional melodies
+    1: "The Party Animal", #High danceability and upbeat rhythms built for the dancefloor
+    2: "The Spoken Word Listener", #Very high speechiness and theatrical/dialogue-driven tracks
+    3: "The Chaos Coordinator", #Maximum energy, loudness, and fast tempos with near-zero acousticness
+    4: "The Deep Thinker", #Peak acousticness and instrumentalness with very low energy
 }
 
 

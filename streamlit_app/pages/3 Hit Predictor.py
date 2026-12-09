@@ -15,7 +15,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[2]  # WhatMakesAHit folder
 
 # Same features (and order) as in the notebook
 AUDIO_FEATURES = ["danceability", "energy", "loudness", "speechiness", "acousticness",
-                  "instrumentalness", "liveness", "valence", "tempo", "duration_min",
+                  "instrumentalness", "liveness", "valence", "tempo", "duration_ms",
                   "key", "mode", "time_signature"]
 FEATURES = AUDIO_FEATURES + ["genre_code"]
 
@@ -33,8 +33,6 @@ def load_model():
 @st.cache_data
 def load_data():
     df = pd.read_csv(PROJECT_DIR / "dataset" / "tracks_clusters.csv")
-    if "duration_min" not in df.columns and "duration_ms" in df.columns:
-        df["duration_min"] = df["duration_ms"] / 60000
     if "hit" not in df.columns:
         df["hit"] = (df["popularity"] >= 50).astype(int)
     return df
@@ -75,7 +73,7 @@ with col1:
     danceability = st.slider("Danceability", 0.0, 1.0, float(start["danceability"]))
     energy = st.slider("Energy", 0.0, 1.0, float(start["energy"]))
     loudness = st.slider("Loudness (dB)", -47.0, 5.0, float(start["loudness"]))
-    speechiness = st.slider("Speechiness", 0.0, 0.66, float(start["speechiness"]))
+    speechiness = st.slider("Speechiness", 0.0, 1.0, float(start["speechiness"]))
     acousticness = st.slider("Acousticness", 0.0, 1.0, float(start["acousticness"]))
     instrumentalness = st.slider("Instrumentalness", 0.0, 1.0, float(start["instrumentalness"]))
     liveness = st.slider("Liveness", 0.0, 1.0, float(start["liveness"]))
@@ -83,7 +81,7 @@ with col1:
 with col2:
     valence = st.slider("Valence (happiness)", 0.0, 1.0, float(start["valence"]))
     tempo = st.slider("Tempo (BPM)", 30.0, 245.0, float(start["tempo"]))
-    duration_min = st.slider("Duration (minutes)", 0.5, 10.0, float(start["duration_min"]))
+    duration_min = st.slider("Duration (minutes)", 0.3, 15.0,min(max(float(start["duration_ms"]) / 60000, 0.3), 15.0))
     key = st.selectbox("Key", range(12), index=int(start["key"]), format_func=lambda k: KEYS[k])
     mode = st.radio("Mode", (1, 0), index=0 if int(start["mode"]) == 1 else 1,
                     format_func=lambda m: "Major" if m == 1 else "Minor", horizontal=True)
@@ -96,7 +94,7 @@ with col2:
 ok = st.button("Predict 🎵")
 if ok:
     X_sample = pd.DataFrame([[danceability, energy, loudness, speechiness, acousticness,
-                              instrumentalness, liveness, valence, tempo, duration_min,
+                              instrumentalness, liveness, valence, tempo, duration_min * 60000,
                               key, mode, time_signature,
                               le_genre.transform([genre])[0]]], columns=FEATURES)
 

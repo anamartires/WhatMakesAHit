@@ -46,14 +46,14 @@ WhatMakesAHit/
 ```bash
 cd WhatMakesAHit
 pip install -r streamlit_app/requirements.txt 
-streamlit run app/Welcome.py 
+streamlit run streamlit_app/Welcome.py 
 ```
 ### For macOS users:
 
 ```bash
 cd WhatMakesAHit
 pip3 install -r streamlit_app/requirements.txt
-python3 -m streamlit run Welcome.py
+python3 -m streamlit run streamlit_app/Welcome.py
 ```
 
 ## Authors

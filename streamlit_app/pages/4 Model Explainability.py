@@ -14,7 +14,7 @@ st.set_page_config(
 PROJECT_DIR = Path(__file__).resolve().parents[2]  # WhatMakesAHit folder
 
 AUDIO_FEATURES = ["danceability", "energy", "loudness", "speechiness", "acousticness",
-                  "instrumentalness", "liveness", "valence", "tempo", "duration_min",
+                  "instrumentalness", "liveness", "valence", "tempo", "duration_ms",
                   "key", "mode", "time_signature"]
 FEATURES = AUDIO_FEATURES + ["genre_code"]
 
@@ -41,8 +41,6 @@ def load_model():
 @st.cache_data
 def load_sample(n=1000):
     df = pd.read_csv(PROJECT_DIR / "dataset" / "tracks_clusters.csv")
-    if "duration_min" not in df.columns and "duration_ms" in df.columns:
-        df["duration_min"] = df["duration_ms"] / 60000
     return df.sample(n, random_state=42)
 
 
