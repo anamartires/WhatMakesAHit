@@ -20,11 +20,40 @@ Final project for the Visual Analytics course at Universitat Pompeu Fabra (UPF),
 - Explainability with SHAP
 - Streamlit web app
 
+## Project Structure
+
+```text
+WhatMakesAHit/
+├── dataset/
+│   ├── dataset.csv              # Raw Kaggle dataset
+│   └── tracks_clusters.csv      # Cleaned dataset with hit labels and sound profiles
+├── streamlit_app/
+│   ├── Welcome.py               # Main Streamlit entry point
+│   ├── requirements.txt         # Python dependencies
+│   └── pages/
+│       ├── 1 Data Exploration.py
+│       ├── 2 Spotify Wrapped.py
+│       ├── 3 Hit Predictor.py
+│       └── 4 Model Explainability.py
+├── ExploratoryDataAnalysis.ipynb # Data cleaning, clustering, modeling & SHAP notebook
+├── model.pkl                     # Trained LightGBM classifier & genre encoder
+└── README.md
+
 ## How to run
 
+### For windows
+
 ```bash
-pip install -r requirements.txt
-streamlit run app/Welcome.py
+cd WhatMakesAHit
+pip install -r streamlit_app/requirements.txt (pip3 install -r streamlit_app/requirements.txt for MacOS users)
+streamlit run app/Welcome.py (python3 -m streamlit run Welcome.py for MacOS users)
+```
+### For macOS users:
+
+```bash
+cd WhatMakesAHit
+pip3 install -r streamlit_app/requirements.txt for MacOS users
+python3 -m streamlit run Welcome.py for MacOS users
 ```
 
 ## Authors
