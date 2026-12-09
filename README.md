@@ -41,7 +41,7 @@ WhatMakesAHit/
 ```
 ## How to run
 
-### For windows
+### For windows users: 
 
 ```bash
 cd WhatMakesAHit
@@ -52,8 +52,8 @@ streamlit run app/Welcome.py (python3 -m streamlit run Welcome.py for MacOS user
 
 ```bash
 cd WhatMakesAHit
-pip3 install -r streamlit_app/requirements.txt for MacOS users
-python3 -m streamlit run Welcome.py for MacOS users
+pip3 install -r streamlit_app/requirements.txt
+python3 -m streamlit run Welcome.py
 ```
 
 ## Authors
