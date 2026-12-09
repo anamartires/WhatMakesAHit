@@ -38,7 +38,7 @@ WhatMakesAHit/
 ├── ExploratoryDataAnalysis.ipynb # Data cleaning, clustering, modeling & SHAP notebook
 ├── model.pkl                     # Trained LightGBM classifier & genre encoder
 └── README.md
-
+```
 ## How to run
 
 ### For windows
